@@ -1,0 +1,241 @@
+<title>Povmap LOCO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --paper:#F6F7F9; --card:#FFFFFF; --ink:#16202B; --muted:#5B6B7F;
+  --amber:#B26B1D; --amber-soft:#FDF3E4; --line:#D8DDE4;
+  --good:#2E7D5B; --bad:#A64833; --chip:#EAEDF1;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12161D; --card:#1A2029; --ink:#E7E5DF; --muted:#9AA7B5;
+    --amber:#E09A45; --amber-soft:#2A2115; --line:#2C3540;
+    --good:#5CB893; --bad:#D98670; --chip:#232B35;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12161D; --card:#1A2029; --ink:#E7E5DF; --muted:#9AA7B5;
+  --amber:#E09A45; --amber-soft:#2A2115; --line:#2C3540;
+  --good:#5CB893; --bad:#D98670; --chip:#232B35;
+}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;
+  line-height:1.55;margin:0;padding:2.2rem 1.1rem 4rem;}
+main{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:2.1rem;}
+h1{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.9rem;line-height:1.2;
+  margin:0;text-wrap:balance;}
+h2{font-family:"IBM Plex Serif",Georgia,serif;font-weight:600;font-size:1.22rem;margin:0 0 .6rem;}
+p{margin:.4rem 0;}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--amber);margin:0 0 .35rem;}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem;}
+.chip{background:var(--chip);border:1px solid var(--line);border-radius:999px;
+  padding:.18rem .7rem;font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--muted);}
+.chip.hot{background:var(--amber-soft);color:var(--amber);border-color:var(--amber);}
+.banner{background:var(--amber-soft);border:1px solid var(--amber);border-radius:8px;
+  padding:.75rem 1rem;font-size:.88rem;}
+.banner strong{color:var(--amber);}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem 1.35rem;}
+ul{margin:.5rem 0 0;padding-left:1.15rem;display:flex;flex-direction:column;gap:.55rem;}
+li::marker{color:var(--amber);}
+.tablewrap{overflow-x:auto;margin-top:.75rem;max-height:430px;overflow-y:auto;}
+table{border-collapse:collapse;width:100%;font-size:.84rem;font-variant-numeric:tabular-nums;}
+th,td{padding:.42rem .6rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;}
+th{font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:.7rem;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--card);}
+td:first-child,th:first-child{text-align:left;}
+td.num{font-family:"IBM Plex Mono",monospace;font-size:.82rem;}
+tr.hl td{background:var(--amber-soft);}
+tr.dim td{color:var(--muted);}
+.pos{color:var(--good);} .neg{color:var(--bad);}
+.note{font-size:.8rem;color:var(--muted);margin-top:.6rem;}
+footer{font-size:.78rem;color:var(--muted);font-family:"IBM Plex Mono",monospace;
+  border-top:1px solid var(--line);padding-top:1rem;}
+a{color:var(--amber);}
+</style>
+<main>
+<header>
+  <p class="eyebrow">Exploratory · not peer-reviewed</p>
+  <h1>Microlevel vs area-level poverty-map transfer</h1>
+  <p style="color:var(--muted);max-width:62ch;">A US leave-one-state-out prototype on the exact
+  evaluation stack of Garcia&nbsp;Rojas, Nguyen &amp; Lakner (World Bank, July 2026 draft,
+  <em>preliminary — do not cite</em>): states play countries, counties play areas, SAIPE plays the
+  official SAE maps, CPS ASEC plays the national survey, the ACS one-year state rate plays the
+  published headcount anchor.</p>
+  <div class="chips">
+    <span class="chip hot">FINAL · 48/48 folds</span>
+    <span class="chip">adversarially verified, findings fixed</span>
+    <span class="chip">2026-08-26 · ~01:00 CEST</span>
+  </div>
+</header>
+
+<div class="banner"><strong>Verified run.</strong> Two independent
+adversarial verification passes re-derived every metric from the paper's definitions and audited
+the harness. The material catch: the paper-style fractional 1/n_s weights placed inside the
+marginal likelihood collapse the state random-effect variances, degenerating the beta transfer;
+fixed (weighting moved outside the integral), plus ten smaller contract fixes. Everything below is
+from the corrected full run. Paper columns are context from a different geography, not a horse race.</div>
+
+<section>
+  <p class="eyebrow">The story</p>
+  <h2>What 48 folds say</h2>
+  <ul>
+    <li><strong>Borrowed random-forest maps target well in the US:</strong> 0.363 of the poor at a
+    30% budget (core panel) against a lottery's 0.300 and a perfect-map ceiling of 0.405 — 60% of
+    the achievable gain, near the paper's 68% on much thinner headroom.</li>
+    <li><strong>The micro allocator's win is distribution shape, not targeting.</strong> Recall
+    0.335 (33% of gain — matches beta transfer, trails RF), but dispersion ratio
+    <strong>0.66 vs RF's 0.52 and beta's 0.40</strong>, and the closest predicted area Gini
+    (0.113 vs actual 0.161; beta 0.057, RF 0.083). Reweighting real microdata attacks exactly the
+    compression failure the paper documents (their 0.65 dispersion, Gini 0.14 vs 0.24) — and it is
+    the only method that yields a full income distribution per county, not just a rate.</li>
+    <li><strong>The corrected beta multilevel is the weakest transfer</strong> (0.331, 30%): with
+    honestly-estimated random effects, its marginalization compresses hardest. Yesterday's stronger
+    beta numbers were partly the bug.</li>
+    <li><strong>Transfer beats the in-state references</strong> (RF in-state 0.341, beta in-state
+    0.336) — the reverse of the paper's ordering, and plausibly real: every US "country" is small
+    by their area counts (25–254 vs ~200–1,400) while the transfer pool holds ~3,000 counties.</li>
+    <li><strong>The benchmark's own noise caps everyone — a panel their setting cannot compute.</strong>
+    Simulating pairs of draws from SAIPE's published CIs, a <em>perfect</em> method averages 0.60
+    tail-40 Spearman (ACS 5-year: 0.68) and 0.88 attainment. RF's tail-40 of 0.31 is ~52% of what
+    is measurable at all; "tail collapse vs 1" overstates failure wherever benchmarks are noisy.</li>
+    <li><strong>Honest error bars replicate:</strong> LOCO-conformal 90% coverage 0.905–0.937
+    across methods at widths 0.13–0.24, vs their 0.892 at ~0.56.</li>
+  </ul>
+</section>
+
+<section>
+  <p class="eyebrow">Panel A</p>
+  <h2>Information ladder — poor reached at a 30% population budget</h2>
+  <div class="tablewrap"><table>
+    <tr><th>Data available</th><th>US core (36 folds)</th><th>Share of gain</th><th>Paper (SSA, 11)</th></tr>
+    <tr class="dim"><td>Official SAE map — C(0.30)</td><td class="num">0.405</td><td class="num">100%</td><td class="num">0.470</td></tr>
+    <tr><td>Area transfer, random forest (LOCO)</td><td class="num">0.363</td><td class="num">60%</td><td class="num">0.413</td></tr>
+    <tr class="dim"><td>In-state remote sensing (RF / beta)</td><td class="num">0.341 / 0.336</td><td class="num">39% / 34%</td><td class="num">0.438</td></tr>
+    <tr class="hl"><td>Micro allocation transfer (LOCO)</td><td class="num">0.335</td><td class="num">33%</td><td class="num">—</td></tr>
+    <tr><td>Area transfer, beta multilevel (LOCO)</td><td class="num">0.331</td><td class="num">30%</td><td class="num">0.415</td></tr>
+    <tr class="dim"><td>No targeting (lottery)</td><td class="num">0.300</td><td class="num">0%</td><td class="num">0.300</td></tr>
+  </table></div>
+  <p class="note">Population-weighted recall, fractional marginal county, unweighted fold means over
+  the 36 states with ≥ 25 counties (all-48 means tell the same story: RF 0.353, micro 0.331,
+  beta 0.328). The US arithmetic ceiling min(1, X/p) is 1.0 in every fold (state poverty rates
+  8–19%, all below the 30% budget) vs 0.598 in their panel — one of several reasons levels are
+  not comparable across the two settings.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Panel B</p>
+  <h2>Rank quality, dispersion, and the noise ceiling</h2>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>RF (LOCO)</th><th>Micro (LOCO)</th><th>Beta (LOCO)</th><th>Noise ceiling (SAIPE)</th><th>Paper beta</th></tr>
+    <tr><td>Spearman, full distribution</td><td class="num">0.49</td><td class="num">0.33</td><td class="num">0.32</td><td class="num">0.79</td><td class="num">0.651</td></tr>
+    <tr><td>Spearman, poorest 40% of counties</td><td class="num">0.31</td><td class="num">0.21</td><td class="num">0.19</td><td class="num">0.60</td><td class="num">0.205</td></tr>
+    <tr class="hl"><td>Dispersion ratio (pred / actual SD)</td><td class="num">0.52</td><td class="num">0.66</td><td class="num">0.40</td><td class="num">—</td><td class="num">0.65</td></tr>
+    <tr class="hl"><td>Area Gini, predicted (actual 0.161)</td><td class="num">0.083</td><td class="num">0.113</td><td class="num">0.057</td><td class="num">—</td><td class="num">0.14 (act 0.24)</td></tr>
+    <tr><td>MAE</td><td class="num">0.030</td><td class="num">0.045</td><td class="num">0.035</td><td class="num">—</td><td class="num">0.139</td></tr>
+    <tr><td>Level share of MSE</td><td class="num">6%</td><td class="num">22%</td><td class="num">11%</td><td class="num">—</td><td class="num">31%</td></tr>
+  </table></div>
+  <p class="note">The noise ceiling is what a perfect method would score against two independent
+  draws of the benchmark from its published 90% CIs (200 replicates per fold; ACS 5-year version:
+  full 0.86, tail-40 0.68, attainment 0.95). Tail-40 boundary ties (SAIPE publishes one-decimal
+  rates) are averaged over randomized orderings.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Panel C</p>
+  <h2>Uncertainty — LOCO-conformal 90% intervals</h2>
+  <div class="tablewrap"><table>
+    <tr><th></th><th>Coverage</th><th>Mean width</th></tr>
+    <tr><td>Random forest</td><td class="num">0.907</td><td class="num">0.127</td></tr>
+    <tr><td>Beta multilevel</td><td class="num">0.905</td><td class="num">0.152</td></tr>
+    <tr><td>Micro allocation</td><td class="num">0.937</td><td class="num">0.241</td></tr>
+    <tr class="dim"><td>Paper (beta, 11 folds)</td><td class="num">0.892</td><td class="num">~0.56</td></tr>
+  </table></div>
+  <p class="note">Calibrated per fold on the other folds' anchored absolute residuals, exactly per
+  their Section 2.5. Micro over-covers with wider intervals — honest, if conservative.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Panel D</p>
+  <h2>Per fold — recall at X=0.30, tail-40 Spearman, dispersion</h2>
+  <div class="tablewrap"><table>
+    <tr><th>State</th><th>n</th><th>C(0.30)</th><th>RF rec</th><th>Micro rec</th><th>Beta rec</th><th>RF t40</th><th>Micro t40</th><th>Micro disp</th><th>Beta disp</th></tr>
+<tr><td>Texas</td><td class="num">254</td><td class="num">0.419</td><td class="num">0.324</td><td class="num">0.321</td><td class="num">0.339</td><td class="num neg">−0.071</td><td class="num">0.206</td><td class="num">1.363</td><td class="num">0.374</td></tr>
+<tr><td>Georgia</td><td class="num">159</td><td class="num">0.448</td><td class="num">0.361</td><td class="num">0.359</td><td class="num">0.379</td><td class="num">0.195</td><td class="num">0.187</td><td class="num">0.448</td><td class="num">0.190</td></tr>
+<tr><td>Virginia</td><td class="num">133</td><td class="num">0.512</td><td class="num">0.352</td><td class="num">0.364</td><td class="num">0.391</td><td class="num neg">−0.004</td><td class="num neg">−0.077</td><td class="num">0.755</td><td class="num">2.205</td></tr>
+<tr><td>Kentucky</td><td class="num">120</td><td class="num">0.424</td><td class="num">0.407</td><td class="num">0.396</td><td class="num">0.387</td><td class="num">0.717</td><td class="num">0.318</td><td class="num">0.437</td><td class="num">0.200</td></tr>
+<tr><td>Missouri</td><td class="num">115</td><td class="num">0.418</td><td class="num">0.386</td><td class="num">0.385</td><td class="num">0.337</td><td class="num">0.534</td><td class="num">0.578</td><td class="num">0.598</td><td class="num">0.299</td></tr>
+<tr><td>Kansas</td><td class="num">105</td><td class="num">0.408</td><td class="num">0.335</td><td class="num">0.324</td><td class="num">0.318</td><td class="num">0.376</td><td class="num neg">−0.182</td><td class="num">0.524</td><td class="num">0.306</td></tr>
+<tr><td>Illinois</td><td class="num">102</td><td class="num">0.375</td><td class="num">0.345</td><td class="num">0.345</td><td class="num">0.336</td><td class="num">0.182</td><td class="num">0.137</td><td class="num">0.813</td><td class="num">0.422</td></tr>
+<tr><td>North Carolina</td><td class="num">100</td><td class="num">0.418</td><td class="num">0.364</td><td class="num">0.250</td><td class="num">0.356</td><td class="num">0.400</td><td class="num">0.246</td><td class="num">0.578</td><td class="num">0.218</td></tr>
+<tr><td>Iowa</td><td class="num">99</td><td class="num">0.392</td><td class="num">0.345</td><td class="num">0.277</td><td class="num">0.296</td><td class="num">0.472</td><td class="num neg">−0.327</td><td class="num">0.685</td><td class="num">0.287</td></tr>
+<tr><td>Tennessee</td><td class="num">95</td><td class="num">0.393</td><td class="num">0.348</td><td class="num">0.364</td><td class="num">0.345</td><td class="num">0.284</td><td class="num neg">−0.030</td><td class="num">0.757</td><td class="num">0.204</td></tr>
+<tr><td>Nebraska</td><td class="num">93</td><td class="num">0.352</td><td class="num">0.332</td><td class="num">0.329</td><td class="num">0.241</td><td class="num">0.507</td><td class="num">0.113</td><td class="num">0.467</td><td class="num">0.271</td></tr>
+<tr><td>Indiana</td><td class="num">92</td><td class="num">0.400</td><td class="num">0.341</td><td class="num">0.353</td><td class="num">0.284</td><td class="num neg">−0.023</td><td class="num">0.277</td><td class="num">0.838</td><td class="num">0.369</td></tr>
+<tr><td>Ohio</td><td class="num">88</td><td class="num">0.382</td><td class="num">0.327</td><td class="num">0.260</td><td class="num">0.281</td><td class="num">0.411</td><td class="num">0.422</td><td class="num">0.992</td><td class="num">0.366</td></tr>
+<tr><td>Minnesota</td><td class="num">87</td><td class="num">0.402</td><td class="num">0.389</td><td class="num">0.347</td><td class="num">0.346</td><td class="num">0.320</td><td class="num">0.232</td><td class="num">1.618</td><td class="num">0.366</td></tr>
+<tr><td>Michigan</td><td class="num">83</td><td class="num">0.439</td><td class="num">0.408</td><td class="num">0.389</td><td class="num">0.282</td><td class="num">0.275</td><td class="num">0.127</td><td class="num">0.629</td><td class="num">0.456</td></tr>
+<tr><td>Mississippi</td><td class="num">82</td><td class="num">0.409</td><td class="num">0.382</td><td class="num">0.375</td><td class="num">0.354</td><td class="num">0.750</td><td class="num">0.746</td><td class="num">0.576</td><td class="num">0.202</td></tr>
+<tr><td>Oklahoma</td><td class="num">77</td><td class="num">0.362</td><td class="num">0.344</td><td class="num">0.307</td><td class="num">0.317</td><td class="num">0.388</td><td class="num">0.390</td><td class="num">0.283</td><td class="num">0.290</td></tr>
+<tr><td>Arkansas</td><td class="num">75</td><td class="num">0.389</td><td class="num">0.373</td><td class="num">0.375</td><td class="num">0.356</td><td class="num">0.562</td><td class="num">0.466</td><td class="num">0.687</td><td class="num">0.270</td></tr>
+<tr><td>Wisconsin</td><td class="num">72</td><td class="num">0.420</td><td class="num">0.403</td><td class="num">0.295</td><td class="num">0.296</td><td class="num">0.402</td><td class="num">0.148</td><td class="num">0.844</td><td class="num">0.301</td></tr>
+<tr><td>Alabama</td><td class="num">67</td><td class="num">0.385</td><td class="num">0.360</td><td class="num">0.349</td><td class="num">0.337</td><td class="num">0.428</td><td class="num">0.637</td><td class="num">0.585</td><td class="num">0.235</td></tr>
+<tr><td>Florida</td><td class="num">67</td><td class="num">0.371</td><td class="num">0.331</td><td class="num">0.286</td><td class="num">0.305</td><td class="num">0.499</td><td class="num">0.415</td><td class="num">0.894</td><td class="num">0.390</td></tr>
+<tr><td>Pennsylvania</td><td class="num">67</td><td class="num">0.439</td><td class="num">0.418</td><td class="num">0.247</td><td class="num">0.270</td><td class="num neg">−0.148</td><td class="num neg">−0.166</td><td class="num">0.512</td><td class="num">0.323</td></tr>
+<tr><td>South Dakota</td><td class="num">66</td><td class="num">0.462</td><td class="num">0.400</td><td class="num">0.396</td><td class="num">0.411</td><td class="num">0.632</td><td class="num">0.312</td><td class="num">0.135</td><td class="num">0.105</td></tr>
+<tr><td>Colorado</td><td class="num">64</td><td class="num">0.407</td><td class="num">0.378</td><td class="num">0.315</td><td class="num">0.343</td><td class="num">0.283</td><td class="num">0.236</td><td class="num">0.442</td><td class="num">0.275</td></tr>
+<tr><td>Louisiana</td><td class="num">64</td><td class="num">0.393</td><td class="num">0.356</td><td class="num">0.335</td><td class="num">0.328</td><td class="num">0.470</td><td class="num">0.404</td><td class="num">0.849</td><td class="num">0.292</td></tr>
+<tr><td>New York</td><td class="num">62</td><td class="num">0.442</td><td class="num">0.387</td><td class="num">0.375</td><td class="num">0.278</td><td class="num">0.546</td><td class="num">0.508</td><td class="num">0.479</td><td class="num">0.953</td></tr>
+<tr><td>California</td><td class="num">58</td><td class="num">0.381</td><td class="num">0.326</td><td class="num">0.337</td><td class="num">0.353</td><td class="num neg">−0.140</td><td class="num neg">−0.130</td><td class="num">1.028</td><td class="num">0.840</td></tr>
+<tr><td>Montana</td><td class="num">56</td><td class="num">0.421</td><td class="num">0.377</td><td class="num">0.311</td><td class="num">0.359</td><td class="num neg">−0.141</td><td class="num neg">−0.040</td><td class="num">0.459</td><td class="num">0.359</td></tr>
+<tr><td>West Virginia</td><td class="num">55</td><td class="num">0.376</td><td class="num">0.361</td><td class="num">0.359</td><td class="num">0.355</td><td class="num">0.409</td><td class="num">0.463</td><td class="num">0.714</td><td class="num">0.303</td></tr>
+<tr><td>North Dakota</td><td class="num">53</td><td class="num">0.375</td><td class="num">0.315</td><td class="num">0.323</td><td class="num">0.292</td><td class="num">0.558</td><td class="num">0.189</td><td class="num">0.327</td><td class="num">0.155</td></tr>
+<tr><td>South Carolina</td><td class="num">46</td><td class="num">0.413</td><td class="num">0.382</td><td class="num">0.346</td><td class="num">0.339</td><td class="num">0.626</td><td class="num">0.699</td><td class="num">0.407</td><td class="num">0.155</td></tr>
+<tr><td>Idaho</td><td class="num">44</td><td class="num">0.381</td><td class="num">0.341</td><td class="num">0.241</td><td class="num">0.325</td><td class="num">0.021</td><td class="num neg">−0.485</td><td class="num">0.540</td><td class="num">0.496</td></tr>
+<tr><td>Washington</td><td class="num">39</td><td class="num">0.391</td><td class="num">0.374</td><td class="num">0.356</td><td class="num">0.360</td><td class="num">0.218</td><td class="num">0.511</td><td class="num">0.771</td><td class="num">0.424</td></tr>
+<tr><td>Oregon</td><td class="num">36</td><td class="num">0.389</td><td class="num">0.372</td><td class="num">0.375</td><td class="num">0.314</td><td class="num">0.133</td><td class="num">0.396</td><td class="num">0.908</td><td class="num">0.627</td></tr>
+<tr><td>New Mexico</td><td class="num">33</td><td class="num">0.414</td><td class="num">0.361</td><td class="num">0.358</td><td class="num">0.361</td><td class="num">0.311</td><td class="num neg">−0.041</td><td class="num">0.353</td><td class="num">0.463</td></tr>
+<tr><td>Utah</td><td class="num">29</td><td class="num">0.372</td><td class="num">0.352</td><td class="num">0.319</td><td class="num">0.345</td><td class="num neg">−0.264</td><td class="num neg">−0.355</td><td class="num">0.420</td><td class="num">0.373</td></tr>
+<tr><td>Maryland</td><td class="num">24</td><td class="num">0.434</td><td class="num">0.381</td><td class="num">0.367</td><td class="num">0.383</td><td class="num">0.803</td><td class="num">0.192</td><td class="num">0.294</td><td class="num">0.223</td></tr>
+<tr><td>Wyoming</td><td class="num">23</td><td class="num">0.392</td><td class="num">0.371</td><td class="num">0.317</td><td class="num">0.348</td><td class="num">0.410</td><td class="num neg">−0.179</td><td class="num">0.458</td><td class="num">0.247</td></tr>
+<tr><td>New Jersey</td><td class="num">21</td><td class="num">0.435</td><td class="num">0.372</td><td class="num">0.316</td><td class="num">0.290</td><td class="num">0.467</td><td class="num neg">−0.263</td><td class="num">0.287</td><td class="num">0.552</td></tr>
+<tr><td>Nevada</td><td class="num">17</td><td class="num">0.319</td><td class="num">0.261</td><td class="num">0.315</td><td class="num">0.261</td><td class="num">0.600</td><td class="num">0.486</td><td class="num">0.960</td><td class="num">0.859</td></tr>
+<tr><td>Maine</td><td class="num">16</td><td class="num">0.402</td><td class="num">0.375</td><td class="num">0.383</td><td class="num">0.394</td><td class="num">0.754</td><td class="num">0.841</td><td class="num">0.507</td><td class="num">0.556</td></tr>
+<tr><td>Arizona</td><td class="num">15</td><td class="num">0.387</td><td class="num">0.370</td><td class="num">0.361</td><td class="num">0.337</td><td class="num">0.522</td><td class="num">0.348</td><td class="num">0.426</td><td class="num">0.540</td></tr>
+<tr><td>Massachusetts</td><td class="num">14</td><td class="num">0.421</td><td class="num">0.329</td><td class="num">0.226</td><td class="num">0.369</td><td class="num neg">−0.300</td><td class="num neg">−0.100</td><td class="num">0.994</td><td class="num">1.256</td></tr>
+<tr><td>Vermont</td><td class="num">14</td><td class="num">0.355</td><td class="num">0.320</td><td class="num">0.322</td><td class="num">0.291</td><td class="num">0.103</td><td class="num">0.103</td><td class="num">0.574</td><td class="num">0.309</td></tr>
+<tr><td>New Hampshire</td><td class="num">10</td><td class="num">0.389</td><td class="num">0.361</td><td class="num">0.363</td><td class="num">0.383</td><td class="num">0.800</td><td class="num">0.600</td><td class="num">0.509</td><td class="num">0.302</td></tr>
+<tr><td>Connecticut</td><td class="num">9</td><td class="num">0.354</td><td class="num">0.256</td><td class="num">0.351</td><td class="num">0.289</td><td class="num neg">−0.500</td><td class="num">1.000</td><td class="num">0.654</td><td class="num">0.530</td></tr>
+<tr><td>Rhode Island</td><td class="num">5</td><td class="num">0.374</td><td class="num">0.186</td><td class="num">0.205</td><td class="num">0.187</td><td class="num">—</td><td class="num">—</td><td class="num">0.131</td><td class="num">0.191</td></tr>
+<tr><td>Delaware</td><td class="num">3</td><td class="num">0.310</td><td class="num">0.289</td><td class="num">0.302</td><td class="num">0.289</td><td class="num">—</td><td class="num">—</td><td class="num">1.984</td><td class="num">2.584</td></tr>
+  </table></div>
+  <p class="note">All 48 folds, sorted by county count. Negative tail-40 folds exist here too —
+  the paper's Malawi story — and they differ by estimator.</p>
+</section>
+
+<section>
+  <p class="eyebrow">Caveats</p>
+  <h2>Read before quoting anything</h2>
+  <ul>
+    <li>Different geography, benchmark, and poverty range than the paper: SAIPE is itself a model
+    (its CIs feed our noise ceiling), US county rates span 3–42%, and every US "country" is small
+    by their area counts. Paper columns are context only.</li>
+    <li>Feature substitutions, documented in-repo: NPP-VIIRS-like V2 for Black Marble, Annual NLCD 2021
+    cultivated crops (class 82) for ESA WorldCover cropland, NEO 0.1°
+    NDVI, WorldClim normals; no HREA or OpenCellID. 19 features survive the |r|&gt;0.80 filter.</li>
+    <li>The micro method deliberately sees more data (the national CPS pool) — the design question
+    is precisely whether the survey, which always exists, should be left unused.</li>
+    <li>The micro allocator is the simplest version (linear tilt on 12 demographics). Obvious next
+    iterations: richer composition vectors, interactions/MLP tilts, and scoring the free
+    micro-statistics (child poverty vs SAIPE 5–17, deep poverty) that area methods cannot produce.</li>
+    <li>Beta-multilevel weighting deviates from the paper's literal glmmTMB mechanics (documented
+    in DESIGN.md): their inside-the-likelihood fractional weights collapse random-effect variances
+    in the US regime; we weight state marginal log-likelihoods outside the integral instead.</li>
+  </ul>
+</section>
+
+<footer>
+  repo: github.com/PolicyEngine/povmap-loco · run: results/run2 (48 folds) · verification: tests/verify/*_FINDINGS.md · benchmark:
+  TowardsGlobalPovmap_IARIW_VF.pdf · generated 2026-08-26 ~01:00 CEST
+</footer>
+</main>

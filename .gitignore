@@ -1,0 +1,14 @@
+data/raw/
+*.pyc
+__pycache__/
+.venv/
+*.egg-info/
+.DS_Store
+results/scratch/
+
+# session-ops files (local only, never published)
+NOTES/STATE.md
+PROGRESS.md
+tests/verify/PROGRESS.md
+__pycache__/
+results/run2/artifact_rows.html

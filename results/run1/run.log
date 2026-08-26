@@ -1,0 +1,49 @@
+/Users/maxghenis/PolicyEngine/povmap-loco/src/povmap/area_model.py:332: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:823.)
+  if float(loss) < best:
+19 features kept: ['built_mean', 'built_max', 'tavg_annual_mean', 'tavg_seasonal_range', 'crop_mean', 'crop_sum', 'elev_max', 'ndvi_peak', 'ndvi_trough', 'ndvi_amplitude', 'ntl_mean', 'ntl_min', 'ntl_max', 'ntl_sum', 'pop_mean', 'pop_min', 'pop_max', 'rain_min', 'rain_sum']
+[1/48] 28 n=82 C=0.409 beta:rec=0.362 rf:rec=0.382 micro:rec=0.374
+[2/48] 35 n=33 C=0.414 beta:rec=0.361 rf:rec=0.361 micro:rec=0.358
+[3/48] 48 n=254 C=0.419 beta:rec=0.334 rf:rec=0.324 micro:rec=0.326
+[4/48] 06 n=58 C=0.381 beta:rec=0.353 rf:rec=0.326 micro:rec=0.295
+[5/48] 54 n=55 C=0.376 beta:rec=0.355 rf:rec=0.361 micro:rec=0.359
+[6/48] 36 n=62 C=0.442 beta:rec=0.437 rf:rec=0.387 micro:rec=0.319
+[7/48] 19 n=99 C=0.392 beta:rec=0.296 rf:rec=0.345 micro:rec=0.314
+[8/48] 08 n=64 C=0.407 beta:rec=0.343 rf:rec=0.378 micro:rec=0.322
+[9/48] 01 n=67 C=0.385 beta:rec=0.335 rf:rec=0.360 micro:rec=0.348
+[10/48] 04 n=15 C=0.387 beta:rec=0.337 rf:rec=0.370 micro:rec=0.335
+[11/48] 05 n=75 C=0.389 beta:rec=0.349 rf:rec=0.373 micro:rec=0.334
+[12/48] 09 n=9 C=0.354 beta:rec=0.289 rf:rec=0.256 micro:rec=0.351
+[13/48] 10 n=3 C=0.310 beta:rec=0.289 rf:rec=0.289 micro:rec=0.303
+[14/48] 12 n=67 C=0.371 beta:rec=0.300 rf:rec=0.331 micro:rec=0.301
+[15/48] 13 n=159 C=0.448 beta:rec=0.359 rf:rec=0.361 micro:rec=0.361
+[16/48] 16 n=44 C=0.381 beta:rec=0.325 rf:rec=0.341 micro:rec=0.240
+[17/48] 17 n=102 C=0.375 beta:rec=0.337 rf:rec=0.345 micro:rec=0.226
+[18/48] 18 n=92 C=0.400 beta:rec=0.289 rf:rec=0.341 micro:rec=0.293
+[19/48] 20 n=105 C=0.408 beta:rec=0.308 rf:rec=0.335 micro:rec=0.318
+[20/48] 21 n=120 C=0.424 beta:rec=0.405 rf:rec=0.407 micro:rec=0.389
+[21/48] 22 n=64 C=0.393 beta:rec=0.329 rf:rec=0.356 micro:rec=0.326
+[22/48] 23 n=16 C=0.402 beta:rec=0.399 rf:rec=0.375 micro:rec=0.383
+[23/48] 24 n=24 C=0.434 beta:rec=0.265 rf:rec=0.381 micro:rec=0.374
+[24/48] 25 n=14 C=0.421 beta:rec=0.320 rf:rec=0.329 micro:rec=0.334
+[25/48] 26 n=83 C=0.439 beta:rec=0.283 rf:rec=0.408 micro:rec=0.285
+[26/48] 27 n=87 C=0.402 beta:rec=0.336 rf:rec=0.389 micro:rec=0.366
+[27/48] 29 n=115 C=0.418 beta:rec=0.338 rf:rec=0.386 micro:rec=0.295
+[28/48] 30 n=56 C=0.421 beta:rec=0.352 rf:rec=0.377 micro:rec=0.313
+[29/48] 31 n=93 C=0.352 beta:rec=0.295 rf:rec=0.332 micro:rec=0.329
+[30/48] 32 n=17 C=0.319 beta:rec=0.298 rf:rec=0.261 micro:rec=0.261
+[31/48] 33 n=10 C=0.389 beta:rec=0.387 rf:rec=0.361 micro:rec=0.363
+[32/48] 34 n=21 C=0.435 beta:rec=0.264 rf:rec=0.372 micro:rec=0.375
+[33/48] 37 n=100 C=0.418 beta:rec=0.342 rf:rec=0.364 micro:rec=0.337
+[34/48] 38 n=53 C=0.375 beta:rec=0.293 rf:rec=0.315 micro:rec=0.308
+[35/48] 39 n=88 C=0.382 beta:rec=0.286 rf:rec=0.327 micro:rec=0.284
+[36/48] 40 n=77 C=0.362 beta:rec=0.325 rf:rec=0.344 micro:rec=0.326
+[37/48] 41 n=36 C=0.389 beta:rec=0.312 rf:rec=0.372 micro:rec=0.331
+[38/48] 42 n=67 C=0.439 beta:rec=0.282 rf:rec=0.418 micro:rec=0.389
+[39/48] 44 n=5 C=0.374 beta:rec=0.188 rf:rec=0.186 micro:rec=0.374
+[40/48] 45 n=46 C=0.413 beta:rec=0.344 rf:rec=0.382 micro:rec=0.365
+[41/48] 46 n=66 C=0.462 beta:rec=0.398 rf:rec=0.400 micro:rec=0.396
+[42/48] 47 n=95 C=0.393 beta:rec=0.331 rf:rec=0.348 micro:rec=0.346
+[43/48] 49 n=29 C=0.372 beta:rec=0.343 rf:rec=0.352 micro:rec=0.343
+[44/48] 50 n=14 C=0.355 beta:rec=0.298 rf:rec=0.320 micro:rec=0.303
+[45/48] 51 n=133 C=0.512 beta:rec=0.323 rf:rec=0.352 micro:rec=0.382

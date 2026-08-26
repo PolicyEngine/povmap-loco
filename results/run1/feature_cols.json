@@ -1,0 +1,21 @@
+[
+ "built_mean",
+ "built_max",
+ "tavg_annual_mean",
+ "tavg_seasonal_range",
+ "crop_mean",
+ "crop_sum",
+ "elev_max",
+ "ndvi_peak",
+ "ndvi_trough",
+ "ndvi_amplitude",
+ "ntl_mean",
+ "ntl_min",
+ "ntl_max",
+ "ntl_sum",
+ "pop_mean",
+ "pop_min",
+ "pop_max",
+ "rain_min",
+ "rain_sum"
+]
